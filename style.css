@@ -1,0 +1,247 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #2E7D32;
+    --primary-light: #4CAF50;
+    --bg-dark: #1a1a2e;
+    --bg-panel: #16213e;
+    --text-light: #e0e0e0;
+    --accent: #FFD700;
+    --border: #333;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--bg-dark);
+    color: var(--text-light);
+    overflow: hidden;
+    height: 100vh;
+}
+
+#app {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    grid-template-columns: 1fr 320px;
+    height: 100vh;
+    gap: 10px;
+    padding: 10px;
+}
+
+header {
+    grid-column: 1 / -1;
+    background: var(--bg-panel);
+    padding: 15px 25px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+header h1 {
+    font-size: 1.5rem;
+    color: var(--primary-light);
+}
+
+header p {
+    font-size: 0.9rem;
+    opacity: 0.7;
+}
+
+.controls {
+    display: flex;
+    gap: 10px;
+}
+
+.controls button {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.2s;
+}
+
+.controls button:hover {
+    background: var(--primary-light);
+    transform: scale(1.05);
+}
+
+main {
+    display: flex;
+    gap: 10px;
+    min-height: 0;
+}
+
+#canvas-container {
+    flex: 1;
+    background: var(--bg-panel);
+    border-radius: 12px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+#mainCanvas {
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+}
+
+#mainCanvas:active {
+    cursor: grabbing;
+}
+
+#tooltip {
+    position: absolute;
+    background: rgba(0,0,0,0.85);
+    color: white;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    pointer-events: none;
+    white-space: nowrap;
+    z-index: 100;
+    border: 1px solid var(--primary);
+}
+
+#tooltip.hidden {
+    display: none;
+}
+
+#infoPanel {
+    background: var(--bg-panel);
+    border-radius: 12px;
+    padding: 20px;
+    overflow-y: auto;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+#infoPanel h2 {
+    color: var(--primary-light);
+    margin-bottom: 15px;
+    font-size: 1.3rem;
+    border-bottom: 2px solid var(--primary);
+    padding-bottom: 10px;
+}
+
+#infoContent {
+    line-height: 1.6;
+}
+
+#infoContent .placeholder {
+    opacity: 0.6;
+    font-style: italic;
+}
+
+.info-section {
+    margin-bottom: 20px;
+}
+
+.info-section h3 {
+    color: var(--accent);
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+}
+
+.info-section .formula {
+    background: rgba(0,0,0,0.3);
+    padding: 12px;
+    border-radius: 8px;
+    font-family: 'Consolas', monospace;
+    margin: 10px 0;
+    border-left: 3px solid var(--primary-light);
+}
+
+.info-section .fact {
+    background: rgba(76, 175, 80, 0.15);
+    padding: 12px;
+    border-radius: 8px;
+    margin: 10px 0;
+    border-left: 3px solid var(--accent);
+}
+
+.info-section .fact::before {
+    content: "💡 ";
+}
+
+.info-section .result {
+    font-weight: bold;
+    color: var(--primary-light);
+    font-size: 1.1em;
+}
+
+#legend {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    background: rgba(22, 33, 62, 0.95);
+    padding: 15px;
+    border-radius: 10px;
+    z-index: 50;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    max-width: 200px;
+}
+
+#legend h3 {
+    margin-bottom: 10px;
+    color: var(--primary-light);
+    font-size: 1rem;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+    font-size: 0.85rem;
+}
+
+.legend-color {
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+    border: 1px solid #555;
+}
+
+.legend-color.flower {
+    border-radius: 50%;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-dark);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius: 4px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    #app {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr auto;
+    }
+    
+    #infoPanel {
+        max-height: 200px;
+    }
+    
+    #legend {
+        display: none;
+    }
+}
